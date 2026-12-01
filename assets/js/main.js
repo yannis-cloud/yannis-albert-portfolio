@@ -28,6 +28,8 @@ smoothScroll();
 /* CURSOR GLOW WITH TRAIL */
 /* ============================= */
 
+const isTouch = window.matchMedia('(hover: none)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cursor = document.querySelector(".cursor");
 const cursorTrail = document.querySelector(".cursor-trail");
 
@@ -150,7 +152,7 @@ window.addEventListener("scroll", () => {
 /* 3D TILT EFFECT ON CARDS */
 /* ============================= */
 
-const tiltElements = document.querySelectorAll("[data-tilt]");
+const tiltElements = (isTouch || reduceMotion) ? [] : document.querySelectorAll("[data-tilt]");
 
 tiltElements.forEach(el => {
   el.addEventListener("mousemove", handleTilt);
@@ -255,40 +257,37 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 /* ============================= */
-/* ENHANCED STATS COUNTER ANIMATION */
+/* STATS COUNTER (décimales, préfixe, suffixe) */
 /* ============================= */
+
+function formatStat(value, decimals) {
+  return value.toLocaleString('fr-FR', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+}
+
+function animateStat(el) {
+  const target = parseFloat(el.dataset.target);
+  const decimals = parseInt(el.dataset.decimals || '0', 10);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+
+  function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = prefix + formatStat(target * eased, decimals) + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
 
 const statsObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      const numbers = entry.target.querySelectorAll('.stat-number');
-      
-      numbers.forEach(num => {
-        const target = parseInt(num.getAttribute('data-target'));
-        let current = 0;
-        const increment = target / 60;
-        const duration = 2000;
-        const stepTime = duration / 60;
-        
-        const counter = setInterval(() => {
-          current += increment;
-          if (current >= target) {
-            if (target === 100) {
-              num.textContent = target + "%";
-            } else {
-              num.textContent = target + "+";
-            }
-            clearInterval(counter);
-          } else {
-            if (target === 100) {
-              num.textContent = Math.floor(current) + "%";
-            } else {
-              num.textContent = Math.floor(current) + "+";
-            }
-          }
-        }, stepTime);
-      });
-      
+      entry.target.querySelectorAll('.stat-number').forEach(animateStat);
       statsObserver.unobserve(entry.target);
     }
   });
@@ -377,8 +376,8 @@ console.log(`
   ╔═══════════════════════════════════════╗
   ║                                       ║
   ║   👋 Hi! I'm Yannis Albert           ║
-  ║   ☁️  Cloud & Data Engineer          ║
-  ║   🚀 Building digital solutions      ║
+  ║   🧠 Data & AI Engineer              ║
+  ║   🛰️  ML, MLOps & AI governance      ║
   ║                                       ║
   ║   📧 yannis.albert78@gmail.com       ║
   ║   💼 Open to opportunities           ║
