@@ -261,7 +261,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 /* ============================= */
 
 function formatStat(value, decimals) {
-  return value.toLocaleString('fr-FR', {
+  const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR';
+  return value.toLocaleString(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals
   });

@@ -7,12 +7,15 @@
 <meta name="description" content="Yannis Albert, ingénieur Data & IA : gouvernance de l'IA, data science, machine learning, data engineering (Databricks, PySpark, MLflow) en environnement industriel et Défense.">
 <meta property="og:title" content="Yannis Albert — Ingénieur Data & IA">
 <meta property="og:description" content="Gouvernance de l'IA, data science et data engineering en environnement industriel et Défense.">
-<meta property="og:image" content="assets/photo.jpg">
+<meta property="og:image" content="https://yannis-cloud.github.io/yannis-albert-portfolio/assets/photo.jpg">
+<meta property="og:url" content="https://yannis-cloud.github.io/yannis-albert-portfolio/">
+<link rel="canonical" href="https://yannis-cloud.github.io/yannis-albert-portfolio/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css"/>
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="stylesheet" href="assets/style.css?v=3"/>
 </head>
 
 <body>
@@ -38,6 +41,7 @@
       <a href="#projects">Projets</a>
       <a href="#skills">Compétences</a>
       <a href="#contact">Contact</a>
+      <span class="lang-switch"><a class="lang-active" href="index.html" hreflang="fr" lang="fr">FR</a><a href="en.html" hreflang="en" lang="en">EN</a></span>
     </nav>
   </div>
 </header>
@@ -59,7 +63,7 @@
 </p>
 
 <h1 class="hero-title" style="margin-bottom:80px;padding-bottom:10px;">
-  <span class="hero-subtitle">Data Science, Gouvernance &amp;</span>
+  <span class="hero-subtitle">Data, Gouvernance &amp;</span>
   <span class="typewriter-line" data-text="IA en production." aria-label="IA en production."><span class="tw-ghost" aria-hidden="true">IA en production.</span></span>
 </h1>
 
@@ -303,12 +307,9 @@ et la gouvernance jusqu'à la réalisation des bénéfices.
 </p>
 <p class="period">Septembre 2026 — Aujourd'hui</p>
 <ul class="experience-list">
-  <li><strong>Gouvernance de l'IA et des données</strong> : politiques d'usage selon la confidentialité des données, référents et droits de décision, qualité et protection des données, pour une IA sécurisée et conforme en contexte Défense.</li>
-  <li><strong>Portefeuille de cas d'usage IA</strong> identifié et priorisé avec les métiers (PLM, ingénierie, achats logiciels), avec jalons, résultats attendus et reporting au management.</li>
-  <li><strong>Architecture data d'un référentiel groupe multi-entités</strong> (CMDB, licences, FinOps) avec l'architecte SI : identification des sources, reprise et qualité des données, pipelines ETL/ELT vers un data lake, CI/CD, API ouvertes aux agents IA.</li>
-  <li><strong>Étude de modèles de machine learning</strong> (Random Forest, Isolation Forest) pour détecter anomalies et doublons d'achat et définir des environnements standards — objectif : mutualiser les licences et réduire les coûts.</li>
-  <li><strong>PoC Python / Streamlit</strong> d'un cockpit de pilotage du parc logiciel, socle d'une plateforme cible avec agents IA.</li>
-  <li><strong>Ateliers KPI</strong> avec quatre disciplines d'ingénierie et préparation d'un programme de formation à l'usage de l'IA.</li>
+  <li><strong>Gouvernance &amp; cas d'usage IA</strong> : règles d'usage de l'IA selon la confidentialité des données en contexte Défense, portefeuille de cas d'usage priorisé avec les métiers (PLM, ingénierie, achats logiciels) et reporting au management.</li>
+  <li><strong>Architecture data &amp; machine learning</strong> : référentiel groupe multi-entités (CMDB, licences, FinOps) conçu avec l'architecte SI, pipelines vers un data lake, et étude de modèles (Random Forest, Isolation Forest) pour détecter les doublons d'achat et mutualiser les licences.</li>
+  <li><strong>Prototypes &amp; adoption</strong> : PoC de cockpit de pilotage (Python, Streamlit), ateliers KPI avec quatre disciplines d'ingénierie et programme de formation à l'usage de l'IA.</li>
 </ul>
 <div class="tech-tags">
   <span>Gouvernance IA</span>
@@ -444,16 +445,16 @@ validation croisée, modèle versionné dans MLflow et Unity Catalog, Job orches
 </div>
 <h3>Tirelire Connect — reconnaissance de billets par vision par ordinateur</h3>
 <p>
-Objet connecté qui identifie les billets insérés grâce à un réseau de neurones convolutif entraîné sur
-un jeu d'images constitué pour le projet.
+Objet connecté qui identifie les billets insérés grâce à un réseau de neurones entraîné sur un jeu d'images
+constitué pour le projet.
 </p>
 <p>
-<strong>Démarche :</strong> constitution et augmentation du dataset, entraînement et évaluation du modèle,
-intégration dans le prototype.
+<strong>Démarche :</strong> constitution du dataset d'images, entraînement et évaluation du modèle de classification,
+intégration dans le prototype connecté.
 </p>
 <div class="badges">
-<span>TensorFlow / Keras</span>
-<span>CNN</span>
+<span>TensorFlow</span>
+<span>Deep learning</span>
 <span>Python</span>
 <span>IoT</span>
 </div>
@@ -461,23 +462,26 @@ intégration dans le prototype.
 
 <article class="card project reveal tilt" data-tilt>
 <div class="card-glow"></div>
-<div class="project-badge">Modélisation prédictive</div>
+<div class="project-badge">Aide à la décision</div>
 <div class="img-wrap">
 <img src="assets/parisdata-dashboard.png" alt="Dashboard ParisData"/>
 <div class="img-overlay">
   <span class="overlay-icon">📊</span>
 </div>
 </div>
-<h3>ParisData — prédiction du trafic urbain sur open data</h3>
+<h3>ParisData — simulation de la mobilité urbaine sur open data</h3>
 <p>
-Pipeline analytique complet sur des données urbaines ouvertes : préparation, modélisation prédictive du trafic
-et restitution dans une application interactive, réalisé en équipe.
+Outil d'aide à la décision sur les données de comptage de la Ville de Paris : que devient le trafic si l'on ferme
+le périphérique, les Maréchaux ou un site précis ?
+</p>
+<p>
+<strong>Démarche :</strong> préparation des données de comptage, simulation de scénarios de fermeture d'axes avec
+coefficients de report paramétrables, comparaison trafic observé / simulé, restitution dans un dashboard Power BI interactif.
 </p>
 <div class="badges">
 <span>Python / pandas</span>
 <span>scikit-learn</span>
-<span>Régression</span>
-<span>Streamlit</span>
+<span>Simulation de scénarios</span>
 <span>Power BI</span>
 </div>
 <div class="project-links">
@@ -503,17 +507,22 @@ et restitution dans une application interactive, réalisé en équipe.
   </svg>
 </div>
 </div>
-<h3>Authentification comportementale — IoT &amp; classification</h3>
+<h3>Authentification comportementale — Edge AI sur M5Stack Tab5</h3>
 <p>
-Authentifier un utilisateur à partir de ses gestes captés par l'accéléromètre et le gyroscope d'un M5Stack :
-collecte des signaux, extraction de caractéristiques et classification.
+Reconnaître l'utilisateur d'une tablette à sa façon de la manipuler, sans mot de passe, avec une inférence
+entièrement embarquée pour la latence et la confidentialité.
+</p>
+<p>
+<strong>Démarche :</strong> signaux IMU (accéléromètre, gyroscope) découpés en fenêtres de 2 à 5 s, filtrage et normalisation,
+features statistiques et fréquentielles (FFT), baselines Random Forest / SVM / régression logistique et réseau 1D léger,
+split par utilisateur pour éviter la fuite de données, évaluation AUC / EER.
 </p>
 <div class="badges">
 <span>IoT / M5Stack</span>
 <span>Python</span>
 <span>scikit-learn</span>
 <span>C / Arduino</span>
-<span>Classification</span>
+<span>Edge AI</span>
 </div>
 <div class="project-links">
   <a href="tab5.html" class="project-link">
@@ -665,6 +674,6 @@ collecte des signaux, extraction de caractéristiques et classification.
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
